@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Widget</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .widget-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header Section */
+        .widget-header {
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .date-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .add-btn {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff8e53 100%);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .add-btn i {
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .widget-content {
+            padding: 30px 20px;
+        }
+
+        .add-widgets-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .solar-system-widget {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solar-system-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .widget-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Solar System Animation */
+        .solar-system {
+            position: relative;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sun {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff8c00, #ffd700);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ff8c00;
+            z-index: 10;
+            animation: sun-pulse 4s infinite alternate;
+        }
+
+        @keyframes sun-pulse {
+            0% { box-shadow: 0 0 40px #ff8c00; }
+            100% { box-shadow: 0 0 60px #ffd700, 0 0 80px #ff8c00; }
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .orbit-1 { width: 120px; height: 120px; }
+        .orbit-2 { width: 160px; height: 160px; }
+        .orbit-3 { width: 200px; height: 200px; }
+        .orbit-4 { width: 240px; height: 240px; }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .mercury {
+            width: 8px;
+            height: 8px;
+            background: #a9a9a9;
+            animation: orbit-1 3s infinite linear;
+        }
+
+        .venus {
+            width: 12px;
+            height: 12px;
+            background: #ffb366;
+            animation: orbit-2 5s infinite linear;
+        }
+
+        .earth {
+            width: 14px;
+            height: 14px;
+            background: #4d94ff;
+            animation: orbit-3 8s infinite linear;
+        }
+
+        .mars {
+            width: 10px;
+            height: 10px;
+            background: #ff6666;
+            animation: orbit-4 12s infinite linear;
+        }
+
+        @keyframes orbit-1 {
+            0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-2 {
+            0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-3 {
+            0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-4 {
+            0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+        }
+
+        .widget-info {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .widget-footer {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.02);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-btn {
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .footer-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-btn.add {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .footer-btn.add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .widget-container {
+                max-width: 100%;
+                border-radius: 20px;
+            }
+            
+            .widget-header {
+                padding: 15px;
+            }
+            
+            .solar-system {
+                height: 180px;
+            }
+            
+            .orbit-4 { width: 220px; height: 220px; }
+            
+            @keyframes orbit-4 {
+                0% { transform: rotate(0deg) translateX(110px) rotate(0deg); }
+                100% { transform: rotate(360deg) translateX(110px) rotate(-360deg); }
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="widget-container">
+        <!-- Header -->
+        <div class="widget-header">
+            <div class="date-time">
+                <div class="date">Fri 23 Jan</div>
+                <div class="time">9:31</div>
+            </div>
+            <div class="actions">
+                <button class="cancel-btn">Cancel</button>
+                <button class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    Add
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="widget-content">
+            <h2 class="add-widgets-title">+ ADD WIDGETS</h2>
+            
+            <div class="solar-system-widget">
+                <h3 class="widget-title">Unique Solution - Solar System</h3>
+                
+                <div class="solar-system">
+                    <!-- Sun -->
+                    <div class="sun"></div>
+                    
+                    <!-- Orbits -->
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-3"></div>
+                    <div class="orbit orbit-4"></div>
+                    
+                    <!-- Planets -->
+                    <div class="planet mercury"></div>
+                    <div class="planet venus"></div>
+                    <div class="planet earth"></div>
+                    <div class="planet mars"></div>
+                </div>
+                
+                <div class="widget-info">
+                    Real-time animated solar system with planet orbits
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="widget-footer">
+            <a href="w1.html"><button class="footer-btn">Cancel</button></a>
+            <a href="ju.html"><button class="footer-btn add">Add Widget</button></a>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity
+        document.querySelectorAll('.cancel-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Cancelled! This would close the widget selection.');
+            });
+        });
+
+        document.querySelectorAll('.add-btn, .footer-btn.add').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Solar System Widget Added!');
+            });
+        });
+
+        // Click on solar system widget
+        document.querySelector('.solar-system-widget').addEventListener('click', () => {
+            document.querySelector('.solar-system-widget').style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                document.querySelector('.solar-system-widget').style.transform = 'scale(1)';
+            }, 150);
+        });
+    </script>
+</body>
+</html>

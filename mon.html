@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f23 100%);
+            overflow: hidden;
+            height: 100%;
+            color: white;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #gameContainer:active {
+            cursor: grabbing;
+        }
+
+        #spaceCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: transparent;
+        }
+
+        .ui-panel {
+            position: absolute;
+            background: rgba(0, 20, 40, 0.9);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 100, 200, 0.2);
+        }
+
+        #controlPanel {
+            top: 20px;
+            left: 20px;
+            width: 280px;
+        }
+
+        #infoPanel {
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        #speedControls {
+            bottom: 20px;
+            left: 20px;
+            width: 250px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group h3 {
+            margin: 0 0 8px 0;
+            color: #64b5f6;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(145deg, #1976d2, #1565c0);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #2196f3, #1976d2);
+            transform: translateY(-1px);
+        }
+
+        button.active {
+            background: linear-gradient(145deg, #4caf50, #388e3c);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .celestial-info {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            border-left: 3px solid #64b5f6;
+        }
+
+        .celestial-info h4 {
+            margin: 0 0 8px 0;
+            color: #81c784;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .physics-overlay {
+            position: absolute;
+            background: rgba(255, 193, 7, 0.9);
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            max-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="spaceCanvas"></canvas>
+        
+        <div id="controlPanel" class="ui-panel">
+            <div class="control-group">
+                <h3>🚀 Navigation</h3>
+                <div class="button-group">
+                    <button onclick="focusOnBody('sun')">Sun</button>
+                    <button onclick="focusOnBody('earth')">Earth</button>
+                    <button onclick="focusOnBody('moon')">Moon</button>
+                    <button onclick="focusOnBody('mars')">Mars</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <h3>🔍 View Options</h3>
+                <div class="button-group">
+                    <button id="orbitsBtn" class="active" onclick="toggleOrbits()">Show Orbits</button>
+                    <button id="labelsBtn" class="active" onclick="toggleLabels()">Labels</button>
+                    <button id="physicsBtn" onclick="togglePhysics()">Physics Info</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>📏 Scale</h3>
+                <div class="slider-container">
+                    <span>Distance:</span>
+                    <input type="range" id="scaleSlider" min="0.1" max="2" step="0.1" value="1" oninput="updateScale(this.value)">
+                    <span id="scaleValue">1x</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="infoPanel" class="ui-panel">
+            <div id="selectedBodyInfo">
+                <h3>🌍 Select a celestial body to learn more</h3>
+                <p>Click on any planet or moon, or use the navigation buttons to explore!</p>
+            </div>
+        </div>
+
+        <div id="speedControls" class="ui-panel">
+            <div class="control-group">
+                <h3>⏱️ Time Control</h3>
+                <div class="button-group">
+                    <button onclick="setTimeSpeed(0)">Pause</button>
+                    <button onclick="setTimeSpeed(1)" class="active">1x</button>
+                    <button onclick="setTimeSpeed(5)">5x</button>
+                    <button onclick="setTimeSpeed(10)">10x</button>
+                    <button onclick="setTimeSpeed(50)">50x</button>
+                </div>
+                <div style="margin-top: 8px; font-size: 12px;">
+                    Speed: <span id="currentSpeed">1x</span> | 
+                    Day: <span id="currentDay">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="instructions">
+            <strong>Controls:</strong><br>
+            • Drag to pan around<br>
+            • Scroll to zoom in/out<br>
+            • Click celestial bodies for info<br>
+            • Use time controls to see orbits
+        </div>
+    </div>
+
+    <script>
+        class SolarSystemExplorer {
+            constructor() {
+                this.canvas = document.getElementById('spaceCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.setupCanvas();
+                
+                // Camera and interaction
+                this.camera = { x: 0, y: 0, zoom: 1 };
+                this.isDragging = false;
+                this.lastMousePos = { x: 0, y: 0 };
+                
+                // Game state
+                this.timeSpeed = 1;
+                this.currentTime = 0;
+                this.scale = 1;
+                this.showOrbits = true;
+                this.showLabels = true;
+                this.showPhysics = false;
+                this.selectedBody = null;
+                
+                // Celestial bodies with realistic data
+                this.bodies = {
+                    sun: {
+                        name: 'Sun',
+                        radius: 20,
+                        color: '#FDB813',
+                        x: 0, y: 0,
+                        mass: 1.989e30,
+                        info: {
+                            diameter: '1.39 million km',
+                            mass: '1.989 × 10³⁰ kg',
+                            temperature: '5,778 K surface',
+                            composition: '73% Hydrogen, 25% Helium',
+                            facts: 'The Sun contains 99.86% of the Solar System\'s mass and generates energy through nuclear fusion.'
+                        }
+                    },
+                    earth: {
+                        name: 'Earth',
+                        radius: 8,
+                        color: '#6B93D6',
+                        orbitRadius: 200,
+                        orbitSpeed: 0.02,
+                        angle: 0,
+                        mass: 5.972e24,
+                        info: {
+                            diameter: '12,742 km',
+                            mass: '5.972 × 10²⁴ kg',
+                            distance: '149.6 million km from Sun',
+                            day: '24 hours',
+                            year: '365.25 days',
+                            facts: 'Earth is the only known planet with life. Its magnetic field protects us from solar radiation.'
+                        }
+                    },
+                    moon: {
+                        name: 'Moon',
+                        radius: 3,
+                        color: '#C0C0C0',
+                        orbitRadius: 30,
+                        orbitSpeed: 0.25,
+                        angle: 0,
+                        parent: 'earth',
+                        mass: 7.342e22,
+                        info: {
+                            diameter: '3,474 km',
+                            mass: '7.342 × 10²² kg',
+                            distance: '384,400 km from Earth',
+                            day: '27.3 Earth days',
+                            facts: 'The Moon causes Earth\'s tides and is slowly moving away from Earth at 3.8 cm per year.'
+                        }
+                    },
+                    mars: {
+                        name: 'Mars',
+                        radius: 6,
+                        color: '#CD5C5C',
+                        orbitRadius: 300,
+                        orbitSpeed: 0.011,
+                        angle: Math.PI,
+                        mass: 6.39e23,
+                        info: {
+                            diameter: '6,779 km',
+                            mass: '6.39 × 10²³ kg',
+                            distance: '227.9 million km from Sun',
+                            day: '24.6 hours',
+                            year: '687 Earth days',
+                            facts: 'Mars has the largest volcano in the Solar System (Olympus Mons) and evidence of ancient water flows.'
+                        }
+                    }
+                };
+                
+                this.setupEventListeners();
+                this.gameLoop();
+            }
+            
+            setupCanvas() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            
+            setupEventListeners() {
+                // Mouse controls
+                this.canvas.addEventListener('mousedown', (e) => {
+                    this.isDragging = true;
+                    this.lastMousePos = { x: e.clientX, y: e.clientY };
+                });
+                
+                this.canvas.addEventListener('mousemove', (e) => {
+                    if (this.isDragging) {
+                        const dx = e.clientX - this.lastMousePos.x;
+                        const dy = e.clientY - this.lastMousePos.y;
+                        this.camera.x += dx / this.camera.zoom;
+                        this.camera.y += dy / this.camera.zoom;
+                        this.lastMousePos = { x: e.clientX, y: e.clientY };
+                    }
+                });
+                
+                this.canvas.addEventListener('mouseup', () => {
+                    this.isDragging = false;
+                });
+                
+                this.canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+                    this.camera.zoom = Math.max(0.1, Math.min(5, this.camera.zoom * zoomFactor));
+                });
+                
+                this.canvas.addEventListener('click', (e) => {
+                    if (!this.isDragging) {
+                        this.handleClick(e);
+                    }
+                });
+                
+                window.addEventListener('resize', () => {
+                    this.setupCanvas();
+                });
+            }
+            
+            handleClick(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                const mouseX = (e.clientX - rect.left - this.canvas.width/2 + this.camera.x) / this.camera.zoom;
+                const mouseY = (e.clientY - rect.top - this.canvas.height/2 + this.camera.y) / this.camera.zoom;
+                
+                for (const [key, body] of Object.entries(this.bodies)) {
+                    const pos = this.getBodyPosition(body);
+                    const distance = Math.sqrt((mouseX - pos.x)**2 + (mouseY - pos.y)**2);
+                    
+                    if (distance < body.radius) {
+                        this.selectBody(key);
+                        break;
+                    }
+                }
+            }
+            
+            getBodyPosition(body) {
+                if (body.parent) {
+                    const parent = this.bodies[body.parent];
+                    const parentPos = this.getBodyPosition(parent);
+                    return {
+                        x: parentPos.x + Math.cos(body.angle) * body.orbitRadius * this.scale,
+                        y: parentPos.y + Math.sin(body.angle) * body.orbitRadius * this.scale
+                    };
+                }
+                
+                if (body.orbitRadius) {
+                    return {
+                        x: Math.cos(body.angle) * body.orbitRadius * this.scale,
+                        y: Math.sin(body.angle) * body.orbitRadius * this.scale
+                    };
+                }
+                
+                return { x: body.x, y: body.y };
+            }
+            
+            update() {
+                this.currentTime += this.timeSpeed;
+                
+                // Update orbital positions
+                for (const body of Object.values(this.bodies)) {
+                    if (body.orbitSpeed) {
+                        body.angle += body.orbitSpeed * this.timeSpeed * 0.01;
+                    }
+                }
+                
+                // Update UI
+                document.getElementById('currentSpeed').textContent = this.timeSpeed + 'x';
+                document.getElementById('currentDay').textContent = Math.floor(this.currentTime / 100) + 1;
+            }
+            
+            render() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Draw stars
+                this.drawStars();
+                
+                // Set up camera transform
+                this.ctx.save();
+                this.ctx.translate(this.canvas.width/2 - this.camera.x, this.canvas.height/2 - this.camera.y);
+                this.ctx.scale(this.camera.zoom, this.camera.zoom);
+                
+                // Draw orbits
+                if (this.showOrbits) {
+                    this.drawOrbits();
+                }
+                
+                // Draw celestial bodies
+                this.drawBodies();
+                
+                // Draw physics overlays
+                if (this.showPhysics) {
+                    this.drawPhysicsInfo();
+                }
+                
+                this.ctx.restore();
+            }
+            
+            drawStars() {
+                this.ctx.fillStyle = 'white';
+                for (let i = 0; i < 200; i++) {
+                    const x = (i * 37) % this.canvas.width;
+                    const y = (i * 73) % this.canvas.height;
+                    const size = Math.random() * 2;
+                    this.ctx.fillRect(x, y, size, size);
+                }
+            }
+            
+            drawOrbits() {
+                this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                this.ctx.lineWidth = 1;
+                
+                for (const body of Object.values(this.bodies)) {
+                    if (body.orbitRadius && !body.parent) {
+                        this.ctx.beginPath();
+                        this.ctx.arc(0, 0, body.orbitRadius * this.scale, 0, Math.PI * 2);
+                        this.ctx.stroke();
+                    } else if (body.parent) {
+                        const parentPos = this.getBodyPosition(this.bodies[body.parent]);
+                        this.ctx.beginPath();
+                        this.ctx.arc(parentPos.x, parentPos.y, body.orbitRadius * this.scale, 0, Math.PI * 2);
+                        this.ctx.stroke();
+                    }
+                }
+            }
+            
+            drawBodies() {
+                for (const [key, body] of Object.entries(this.bodies)) {
+                    const pos = this.getBodyPosition(body);
+                    
+                    // Draw body
+                    this.ctx.fillStyle = body.color;
+                    this.ctx.beginPath();
+                    this.ctx.arc(pos.x, pos.y, body.radius, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    
+                    // Highlight if selected
+                    if (this.selectedBody === key) {
+                        this.ctx.strokeStyle = '#FFD700';
+                        this.ctx.lineWidth = 3;
+                        this.ctx.stroke();
+                    }
+                    
+                    // Draw labels
+                    if (this.showLabels) {
+                        this.ctx.fillStyle = 'white';
+                        this.ctx.font = '12px Arial';
+                        this.ctx.textAlign = 'center';
+                        this.ctx.fillText(body.name, pos.x, pos.y + body.radius + 15);
+                    }
+                }
+            }
+            
+            drawPhysicsInfo() {
+                for (const [key, body] of Object.entries(this.bodies)) {
+                    if (body.orbitSpeed) {
+                        const pos = this.getBodyPosition(body);
+                        const velocity = body.orbitSpeed * body.orbitRadius * 0.1;
+                        
+                        // Draw velocity vector
+                        this.ctx.strokeStyle = '#FFD700';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.beginPath();
+                        this.ctx.moveTo(pos.x, pos.y);
+                        const vx = -Math.sin(body.angle) * velocity;
+                        const vy = Math.cos(body.angle) * velocity;
+                        this.ctx.lineTo(pos.x + vx, pos.y + vy);
+                        this.ctx.stroke();
+                    }
+                }
+            }
+            
+            selectBody(bodyKey) {
+                this.selectedBody = bodyKey;
+                const body = this.bodies[bodyKey];
+                
+                const infoPanel = document.getElementById('selectedBodyInfo');
+                infoPanel.innerHTML = `
+                    <div class="celestial-info">
+                        <h4>${body.name}</h4>
+                        ${Object.entries(body.info).map(([key, value]) => 
+                            key === 'facts' ? 
+                            `<p style="margin-top: 10px; font-style: italic;">${value}</p>` :
+                            `<div class="info-item"><span>${key.charAt(0).toUpperCase() + key.slice(1)}:</span><span>${value}</span></div>`
+                        ).join('')}
+                    </div>
+                `;
+            }
+            
+            gameLoop() {
+                this.update();
+                this.render();
+                requestAnimationFrame(() => this.gameLoop());
+            }
+        }
+        
+        // Global functions for UI controls
+        let game;
+        
+        window.onload = () => {
+            game = new SolarSystemExplorer();
+        };
+        
+        function focusOnBody(bodyKey) {
+            const body = game.bodies[bodyKey];
+            const pos = game.getBodyPosition(body);
+            game.camera.x = -pos.x;
+            game.camera.y = -pos.y;
+            game.camera.zoom = bodyKey === 'sun' ? 0.5 : bodyKey === 'moon' ? 2 : 1;
+            game.selectBody(bodyKey);
+        }
+        
+        function toggleOrbits() {
+            game.showOrbits = !game.showOrbits;
+            const btn = document.getElementById('orbitsBtn');
+            btn.classList.toggle('active');
+        }
+        
+        function toggleLabels() {
+            game.showLabels = !game.showLabels;
+            const btn = document.getElementById('labelsBtn');
+            btn.classList.toggle('active');
+        }
+        
+        function togglePhysics() {
+            game.showPhysics = !game.showPhysics;
+            const btn = document.getElementById('physicsBtn');
+            btn.classList.toggle('active');
+        }
+        
+        function updateScale(value) {
+            game.scale = parseFloat(value);
+            document.getElementById('scaleValue').textContent = value + 'x';
+        }
+        
+        function setTimeSpeed(speed) {
+            game.timeSpeed = speed;
+            
+            // Update button states
+            document.querySelectorAll('#speedControls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98d52590579d3f71',t:'MTc2MDI1Njg5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 개인 링크 모음</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .divider {
+            height: 4px;
+            width: 60px;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 25px auto;
+            border-radius: 2px;
+        }
+        
+        .links-section {
+            padding: 30px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            color: #6a11cb;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-card {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 1px solid #eaeaea;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background-color: #edf2ff;
+            border-color: #6a11cb;
+        }
+        
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .link-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .link-content {
+            flex-grow: 1;
+        }
+        
+        .link-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .link-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #f8f9fa;
+            color: #666;
+            border-top: 1px solid #eaeaea;
+            font-size: 0.9rem;
+        }
+        
+        .telegram-section {
+            margin-top: 40px;
+            background-color: #f0f8ff;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .telegram-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .telegram-title i {
+            margin-right: 12px;
+            color: #0088cc;
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .telegram-link:hover {
+            background-color: #0077b5;
+            transform: scale(1.05);
+        }
+        
+        .telegram-link i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .links-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>나의 개인 링크 모음</h1>
+            <p class="subtitle">자주 사용하는 모든 링크를 한 곳에서 관리하세요</p>
+            <p class="subtitle">링크를 클릭하여 바로 이동할 수 있습니다</p>
+            <div class="divider"></div>
+        </header>
+        
+        <div class="links-section">
+            <div class="section-title">
+                <i class="fas fa-link"></i>
+                <span>내 주요 링크</span>
+            </div>
+            
+            <div class="links-grid">
+                <a href="https://github.com" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">GitHub</div>
+                        <div class="link-desc">코드 저장소 및 프로젝트 관리</div>
+                    </div>
+                </a>
+                
+                <a href="https://notion.so" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Notion</div>
+                        <div class="link-desc">개인 작업 관리 및 문서 정리</div>
+                    </div>
+                </a>
+                
+                <a href="https://drive.google.com" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Google Drive</div>
+                        <div class="link-desc">클라우드 파일 저장소</div>
+                    </div>
+                </a>
+                
+                <a href="https://calendar.google.com" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Google Calendar</div>
+                        <div class="link-desc">일정 관리 및 계획</div>
+                    </div>
+                </a>
+                
+                <a href="https://figma.com" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fab fa-figma"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Figma</div>
+                        <div class="link-desc">디자인 작업 및 프로토타이핑</div>
+                    </div>
+                </a>
+                
+                <a href="https://youtube.com" class="link-card" target="_blank">
+                    <div class="link-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">YouTube</div>
+                        <div class="link-desc">학습 및 엔터테인먼트</div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="telegram-section">
+                <div class="telegram-title">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram</span>
+                </div>
+                <p style="margin-bottom: 20px;">텔레그램 채널과 그룹에 빠르게 접속하세요.</p>
+                <a href="https://webogram.org/a/#777000" class="telegram-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    텔레그램 바로가기
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 개인 링크 모음. 모든 링크는 개인 용도로 사용됩니다.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 링크 카드에 호버 효과 추가
+        document.querySelectorAll('.link-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // 텔레그램 링크 클릭 시 알림
+        document.querySelector('.telegram-link').addEventListener('click', function(e) {
+            // 실제 환경에서는 이 부분이 필요 없지만 데모용으로 추가
+            if(!this.getAttribute('href').includes('t.me')) {
+                e.preventDefault();
+                alert('텔레그램 링크로 이동합니다! (데모 버전에서는 실제 이동하지 않습니다)');
+            }
+        });
+    </script>
+</body>
+</html>

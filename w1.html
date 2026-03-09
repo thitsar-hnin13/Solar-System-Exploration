@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Exploration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* NASA-inspired color scheme */
+        :root {
+            --nasa-blue: #0B3D91;
+            --nasa-dark-blue: #041E42;
+            --nasa-red: #FC3D21;
+            --space-black: #000;
+            --star-white: #FFF;
+            --planet-gray: #2A2A2A;
+            --content-bg: #111;
+            --card-bg: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background-color: var(--space-black);
+            color: var(--star-white);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(41, 81, 173, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(252, 61, 33, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(1px 1px at 20px 30px, #EEE, transparent),
+                radial-gradient(1px 1px at 40px 70px, #AAA, transparent),
+                radial-gradient(1px 1px at 60px 20px, #CCC, transparent),
+                radial-gradient(1px 1px at 80px 50px, #DDD, transparent),
+                radial-gradient(1px 1px at 90px 90px, #FFF, transparent),
+                radial-gradient(1px 1px at 10px 80px, #BBB, transparent);
+            background-size: 100px 100px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Header */
+        .nasa-header {
+            background-color: var(--nasa-dark-blue);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--nasa-red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container i {
+            font-size: 2.5rem;
+            color: var(--nasa-red);
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            background: linear-gradient(to right, #FFF, #A3C4FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--nasa-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--nasa-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--star-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(11, 61, 145, 0.2) 0%, rgba(0, 0, 0, 0.8) 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--nasa-red);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(252, 61, 33, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #CCC;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            min-width: 180px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(11, 61, 145, 0.3);
+            border-color: var(--nasa-red);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--nasa-red);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #AAA;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(252, 61, 33, 0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--nasa-red);
+        }
+
+        .solar-system-facts {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid var(--nasa-red);
+        }
+
+        .fact-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #DDD;
+        }
+
+        .highlight {
+            color: var(--nasa-red);
+            font-weight: 600;
+        }
+
+        /* Missions Section */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .mission-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border-color: var(--nasa-blue);
+        }
+
+        .mission-header {
+            background-color: var(--nasa-dark-blue);
+            padding: 1.5rem;
+            border-bottom: 3px solid var(--nasa-red);
+        }
+
+        .mission-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission-content {
+            padding: 1.5rem;
+        }
+
+        .mission-desc {
+            color: #CCC;
+            margin-bottom: 1rem;
+        }
+
+        .mission-launch {
+            color: var(--nasa-red);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Comet Section */
+        .comet-section {
+            background: linear-gradient(to right, rgba(11, 61, 145, 0.2), rgba(252, 61, 33, 0.1));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(252, 61, 33, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comet-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(252, 61, 33, 0.2) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .comet-title {
+            color: var(--nasa-red);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .comet-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .comet-image-placeholder {
+            background: linear-gradient(135deg, #1A1A1A, #333);
+            border-radius: 10px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .resource-card:hover {
+            background-color: rgba(11, 61, 145, 0.2);
+            border-color: var(--nasa-blue);
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            color: var(--nasa-red);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .nasa-footer {
+            background-color: var(--nasa-dark-blue);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+            border-top: 4px solid var(--nasa-red);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #AAA;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--nasa-red);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Elements */
+        .interactive-section {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .solar-system-viz {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #0B3D91, #041E42);
+            border-radius: 15px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFF, #DDD);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .planet-label {
+            position: absolute;
+            color: white;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .comet-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .missions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--nasa-dark-blue);
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links a {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .stats-section {
+                gap: 2rem;
+            }
+            
+            .stat-item {
+                min-width: 140px;
+                padding: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container, .hero {
+                padding: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .missions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for comet */
+        @keyframes cometMove {
+            0% { transform: translateX(-100px) translateY(-50px); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(100px); opacity: 0; }
+        }
+
+        .comet-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 5px;
+            background: linear-gradient(to right, #FFF, #A3C4FF);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #A3C4FF;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            animation: cometMove 10s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="nasa-header">
+        <div class="logo-container">
+            <i class="fas fa-rocket"></i>
+            <div class="site-title">Solar System Exploration</div>
+        </div>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="#overview">Overview</a>
+            <a href="#planets">Planets</a>
+            <a href="#missions">Missions</a>
+            <a href="#comet">Interstellar Comet</a>
+            <a href="#resources">Resources</a>
+        </nav>
+        
+        <button class="mobile-menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <a href="w38.html"><div class="hero-tag">UNIQUR SOLUTION TECH TSA</div></a>
+        <h1 class="hero-title">Solar System Exploration</h1>
+        <p class="hero-subtitle">Join us as we explore our solar system, from the Sun and eight planets to hundreds of moons and thousands of asteroids and comets.</p>
+        
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">08</div>
+                <div class="stat-label">Planets</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">05</div>
+                <div class="stat-label">Dwarf Planets</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">230M</div>
+                <div class="stat-label">Years Per Galactic Orbit</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">515K</div>
+                <div class="stat-label">MPH Orbital Speed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Solar System Facts -->
+        <section id="overview">
+            <h2 class="section-title">Solar System Facts</h2>
+            <div class="solar-system-facts">
+                <p class="fact-text">
+                    Our solar system includes the <span class="highlight">Sun</span>, <span class="highlight">eight planets</span>, <span class="highlight">five officially named dwarf planets</span>, <span class="highlight">hundreds of moons</span>, and <span class="highlight">thousands of asteroids and comets</span>.
+                </p>
+                <p class="fact-text" style="margin-top: 1.5rem;">
+                    Our solar system is located in the <span class="highlight">Milky Way</span>, a barred spiral galaxy with two major arms, and two minor arms. Our Sun is in a small, partial arm of the Milky Way called the <span class="highlight">Orion Arm</span>, or Orion Spur, between the Sagittarius and Perseus arms. Our solar system orbits the center of the galaxy at about <span class="highlight">515,000 mph (828,000 kph)</span>. It takes about <span class="highlight">230 million years</span> to complete one orbit around the galactic center.
+                </p>
+            </div>
+        </section>
+
+        <!-- Planets & Moons -->
+        <section id="planets">
+            <h2 class="section-title">About the Planets & Moons</h2>
+            <div class="solar-system-facts">
+                <p class="fact-text">
+                    Learn about the <span class="highlight">inner planets</span> (Mercury, Venus, Earth, Mars), the <span class="highlight">outer planets</span> (Jupiter, Saturn, Uranus, Neptune), and the <span class="highlight">dwarf planets</span> (Pluto, Ceres, Haumea, Makemake, Eris).
+                </p>
+                <p class="fact-text" style="margin-top: 1.5rem;">
+                    Our solar system has <span class="highlight">hundreds of moons</span>, and they come in a variety of shapes and sizes. Many moons orbit planets, and even some asteroids have moons.
+                </p>
+            </div>
+            
+            <!-- Simple Solar System Visualization -->
+            <a href="mon.html"><div class="interactive-section">
+                <h3>Eyes on the Solar System</h3>
+                <div class="solar-system-viz" id="solarSystemViz">
+                    <!-- Planets will be added via JavaScript -->
+                </div>
+            </div>
+        </section></a>
+
+        <!-- Interstellar Comet -->
+        <section id="comet">
+            <h2 class="section-title">Interstellar Comet 3I/ATLAS</h2>
+            <div class="comet-section">
+                <h3 class="comet-title">Interstellar Comet Cruises Past Mars, Behind Sun, Toward Jupiter Flyby Next Year</h3>
+                
+                <div class="comet-content">
+                    <div>
+                        <p>Only the <span class="highlight">third known object</span> to venture into our solar system from interstellar space, Comet 3I/ATLAS poses no threat to Earth, but is taking a tour past our celestial neighbors.</p>
+                        <p>NASA has been studying the icy visitor with space telescopes including <span class="highlight">Hubble, Webb, and SPHEREx</span>, as well as multiple other assets. The comet is on course to pass behind the Sun in late October, and venture past Jupiter in 1, 2026, on its way out of our solar system.</p>
+                        <p style="margin-top: 1.5rem;">Since the interstellar comet was discovered July 1, a dozen NASA assets have captured and processed imagery of the icy interloper. Its path runs far beyond Earth; at its closest — on or around Friday, Dec. 19 — comet 3I/ATLAS will be about <span class="highlight">170 million miles away</span>, or nearly twice the distance from Earth to the Sun.</p>
+                    </div>
+                    <div class="comet-image-placeholder">
+                        <div>
+                            <i class="fas fa-comet" style="font-size: 4rem; color: #666; margin-bottom: 1rem;"></i>
+                            <div>Comet 3I/ATLAS Imagery</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Missions -->
+        <section id="missions">
+            <h2 class="section-title">Featured Missions</h2>
+            <div class="missions-grid">
+                <div class="mission-card">
+                    <div class="mission-header">
+                        <h3 class="mission-name">NEO Surveyor</h3>
+                    </div>
+                    <div class="mission-content">
+                        <p class="mission-desc">NEO Surveyor will hunt asteroids and comets that are potential hazards to Earth.</p>
+                        <div class="mission-launch">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Launch: No earlier than September 2027</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mission-card">
+                    <div class="mission-header">
+                        <h3 class="mission-name">Europa Clipper</h3>
+                    </div>
+                    <div class="mission-content">
+                        <p class="mission-desc">Europa Clipper launched Oct. 14, 2024, to conduct a detailed investigation of Jupiter's moon Europa.</p>
+                        <div class="mission-launch">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Launched: 2, 14, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mission-card">
+                    <div class="mission-header">
+                        <h3 class="mission-name">VERITAS</h3>
+                    </div>
+                    <div class="mission-content">
+                        <p class="mission-desc">VERITAS and DAVINCI will be the first NASA spacecraft to explore Venus since the 1990s.</p>
+                        <div class="mission-launch">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Launch: No earlier than 2036</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources">
+            <h2 class="section-title">Resources</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #CCC;">
+                Explore curated collections of resources, including activities that can be done at home, as well as videos, animations, handouts, and online interactives.
+            </p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Videos</h3>
+                    <p>Educational videos about our solar system</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Interactives</h3>
+                    <p>Online tools and simulations</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-download"></i>
+                    </div>
+                    <h3>Handouts</h3>
+                    <p>Printable educational materials</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>At-Home Activities</h3>
+                    <p>Fun projects for learners of all ages</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="nasa-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>NASA Science</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Solar System</a></li>
+                    <li><a href="#">Sun</a></li>
+                    <li><a href="#">Planets</a></li>
+                    <li><a href="#">Moons</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Missions</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Current Missions</a></li>
+                    <li><a href="#">Future Missions</a></li>
+                    <li><a href="#">Past Missions</a></li>
+                    <li><a href="#">Mission Updates</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">For Educators</a></li>
+                    <li><a href="#">For Students</a></li>
+                    <li><a href="#">Multimedia</a></li>
+                    <li><a href="#">NASA TV</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact NASA</a></li>
+                    <li><a href="#">Social Media</a></li>
+                    <li><a href="#">Newsletters</a></li>
+                    <li><a href="#">Events</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        
+    </footer>
+
+    <!-- Comet Animation Element -->
+    <div class="comet-animation" id="cometAnimation"></div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Create solar system visualization
+        function createSolarSystemViz() {
+            const container = document.getElementById('solarSystemViz');
+            if (!container) return;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Define planets (name, size, distance from center, color)
+            const planets = [
+                { name: 'Sun', size: 40, distance: 0, color: '#FFD700' },
+                { name: 'Mercury', size: 8, distance: 80, color: '#A9A9A9' },
+                { name: 'Venus', size: 12, distance: 120, color: '#FFA500' },
+                { name: 'Earth', size: 13, distance: 160, color: '#1E90FF' },
+                { name: 'Mars', size: 10, distance: 200, color: '#FF4500' },
+                { name: 'Jupiter', size: 30, distance: 280, color: '#FFA07A' },
+                { name: 'Saturn', size: 25, distance: 350, color: '#F0E68C' },
+                { name: 'Uranus', size: 20, distance: 400, color: '#AFEEEE' },
+                { name: 'Neptune', size: 19, distance: 450, color: '#4169E1' }
+            ];
+            
+            const containerWidth = container.clientWidth;
+            const containerHeight = container.clientHeight;
+            const centerX = containerWidth / 2;
+            const centerY = containerHeight / 2;
+            
+            // Create orbits and planets
+            planets.forEach(planet => {
+                // Create orbit path (for visual reference)
+                if (planet.distance > 0) {
+                    const orbit = document.createElement('div');
+                    orbit.style.position = 'absolute';
+                    orbit.style.width = `${planet.distance * 2}px`;
+                    orbit.style.height = `${planet.distance * 2}px`;
+                    orbit.style.border = '1px dashed rgba(255, 255, 255, 0.2)';
+                    orbit.style.borderRadius = '50%';
+                    orbit.style.top = `${centerY - planet.distance}px`;
+                    orbit.style.left = `${centerX - planet.distance}px`;
+                    container.appendChild(orbit);
+                }
+                
+                // Calculate position on orbit (simplified - all on same line for demo)
+                const angle = Math.random() * Math.PI * 2;
+                const planetX = centerX + Math.cos(angle) * planet.distance - planet.size / 2;
+                const planetY = centerY + Math.sin(angle) * planet.distance - planet.size / 2;
+                
+                // Create planet
+                const planetEl = document.createElement('div');
+                planetEl.className = 'planet';
+                planetEl.style.width = `${planet.size}px`;
+                planetEl.style.height = `${planet.size}px`;
+                planetEl.style.top = `${planetY}px`;
+                planetEl.style.left = `${planetX}px`;
+                planetEl.style.background = `radial-gradient(circle at 30% 30%, ${planet.color}, #000)`;
+                planetEl.title = planet.name;
+                
+                // Add ring for Saturn
+                if (planet.name === 'Saturn') {
+                    const ring = document.createElement('div');
+                    ring.style.position = 'absolute';
+                    ring.style.width = `${planet.size * 2.5}px`;
+                    ring.style.height = `${planet.size * 0.5}px`;
+                    ring.style.top = `${planet.size / 2 - planet.size * 0.25}px`;
+                    ring.style.left = `${-planet.size * 0.75}px`;
+                    ring.style.border = '2px solid rgba(240, 230, 140, 0.7)';
+                    ring.style.borderRadius = '50%';
+                    ring.style.transform = 'rotate(-20deg)';
+                    planetEl.appendChild(ring);
+                }
+                
+                container.appendChild(planetEl);
+                
+                // Add label
+                const label = document.createElement('div');
+                label.className = 'planet-label';
+                label.textContent = planet.name;
+                label.style.top = `${planetY + planet.size + 5}px`;
+                label.style.left = `${planetX}px`;
+                container.appendChild(label);
+            });
+            
+            // Add title in center
+            const title = document.createElement('div');
+            title.textContent = 'Our Solar System';
+            title.style.position = 'absolute';
+            title.style.top = '50%';
+            title.style.left = '50%';
+            title.style.transform = 'translate(-50%, -50%)';
+            title.style.color = 'white';
+            title.style.fontSize = '1.5rem';
+            title.style.textAlign = 'center';
+            title.style.zIndex = '10';
+            container.appendChild(title);
+        }
+        
+        // Initialize solar system visualization when page loads
+        window.addEventListener('load', createSolarSystemViz);
+        window.addEventListener('resize', createSolarSystemViz);
+        
+        // Comet animation control
+        const cometAnimation = document.getElementById('cometAnimation');
+        let cometInterval;
+        
+        function startCometAnimation() {
+            // Randomize animation start time
+            const randomDelay = Math.random() * 5000;
+            
+            setTimeout(() => {
+                // Start animation
+                cometAnimation.style.animation = 'cometMove 10s linear infinite';
+                
+                // Change comet position randomly
+                cometInterval = setInterval(() => {
+                    const randomTop = Math.random() * 100;
+                    const randomDelay = Math.random() * 30000 + 10000; // 10-40 seconds
+                    
+                    cometAnimation.style.top = `${randomTop}vh`;
+                    cometAnimation.style.animationDelay = `-${randomDelay}ms`;
+                }, 45000); // Change position every 45 seconds
+            }, randomDelay);
+        }
+        
+        // Start comet animation
+        startCometAnimation();
+        
+        // Mission card interaction
+        document.querySelectorAll('.mission-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const missionName = this.querySelector('.mission-name').textContent;
+                alert(`Learn more about the ${missionName} mission on NASA's official website.`);
+            });
+        });
+        
+        // Current date display
+        const today = new Date();
+        const dateString = today.toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        // Add date to hero section
+        const dateDisplay = document.createElement('div');
+        dateDisplay.textContent = `Today: ${dateString}`;
+        dateDisplay.style.textAlign = 'center';
+        dateDisplay.style.marginTop = '2rem';
+        dateDisplay.style.color = '#888';
+        dateDisplay.style.fontSize = '1.1rem';
+        document.querySelector('.hero').appendChild(dateDisplay);
+    </script>
+</body>
+</html>

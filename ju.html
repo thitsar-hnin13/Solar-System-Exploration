@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UST dev</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #000000 0%, #440000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 16px;
+        }
+
+        /* main card – refined depth */
+        .post-card {
+            background: rgba(80, 0, 0, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.02) inset;
+            width: 480px;          /* slightly wider for image elegance */
+            max-width: 100%;
+            padding: 22px 20px 16px 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .post-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 45px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ----- header (luxury spacing) ----- */
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e2b4f, #2f4172, #4c6b9c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            margin-right: 14px;
+            box-shadow: 0 4px 10px rgba(0, 30, 60, 0.3);
+            border: 2px solid white;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0b1a2e;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verified-badge {
+            background: #3897f0;
+            color: white;
+            font-size: 14px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #5f6b7a;
+            margin-top: 4px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot-sep {
+            background: #a1aaba;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .globe-icon {
+            font-size: 14px;
+        }
+
+        /* ----- content typography ----- */
+        .post-content {
+            font-size: 18px;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            font-weight: 450;
+            color: #121b27;
+            padding-left: 4px;
+            border-left: 3px solid #2f4f8a;
+            padding-left: 14px;
+        }
+
+        /* ===== IMAGE ZONE – beautifully sized, heritage style ===== */
+        .post-image {
+            border-radius: 24px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            background: #e9ecf2;
+            border: 1px solid #d0d9e5;
+            box-shadow: 0 12px 25px -10px rgba(0, 20, 30, 0.25);
+            height: 320px;               /* fixed height for presence */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* heritage card – simulates a framed travel photo */
+        .heritage-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #f4f6fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heritage-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;            /* makes img beautifully fill area */
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .heritage-card:hover img {
+            transform: scale(1.03);
+        }
+
+        /* overlay with title (Bagan) – refined semi-transparent */
+        .heritage-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: white;
+            padding: 28px 18px 16px 18px;
+            font-weight: 600;
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        .heritage-overlay h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .heritage-overlay p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-top: 4px;
+            font-weight: 300;
+        }
+
+        /* ----- stats row (190 4 2 but now with nicer numbers) ----- */
+        .stats-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0 10px 0;
+            border-top: 1px solid #d5dce6;
+            border-bottom: 1px solid #d5dce6;
+            margin-bottom: 8px;
+            color: #2c3b4f;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            line-height: 1;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        .stat-count {
+            font-weight: 650;
+            color: #0f1e33;
+            font-size: 17px;
+            margin-right: 4px;
+        }
+
+        .stat-label {
+            color: #4e5f73;
+            font-weight: 450;
+        }
+
+        /* action buttons – modern, with BLACK background as requested */
+        .action-buttons {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 8px 0;
+            gap: 6px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            font-size: 18px;
+            font-weight: 550;
+            color: #ffffff;  /* white text */
+            padding: 10px 20px;
+            border-radius: 60px;
+            cursor: default;
+            transition: all 0.15s;
+            flex: 1;
+            background: #000000;  /* solid black background */
+            border: 1px solid #333333;
+            opacity: 0.95;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-btn .emoji {
+            font-size: 24px;
+            filter: none;
+        }
+
+        .action-btn:hover {
+            background: #1a1a1a;  /* slightly lighter black on hover */
+            border-color: #666666;
+            color: #ffffff;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* extra signature line */
+        .signature-note {
+            font-size: 13px;
+            color: #8998aa;
+            text-align: right;
+            margin-top: 10px;
+            padding-right: 6px;
+            letter-spacing: 0.2px;
+            font-style: italic;
+            border-top: 1px dashed #ced8e4;
+            padding-top: 10px;
+        }
+
+        /* responsiveness */
+        @media (max-width: 500px) {
+            .post-card {
+                width: 100%;
+                padding: 18px;
+            }
+            .post-image {
+                height: 250px;
+            }
+            .action-btn {
+                padding: 8px 8px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="post-card">
+        <!-- header with flair -->
+        <div class="post-header">
+            <div class="avatar">TsA</div>
+            <div class="author-info">
+                <div class="author-name">
+                    Thitsa Aung
+                    <span class="verified-badge" style="background: #1e88e5;">✓</span>
+                </div>
+                <div class="post-meta">
+                    <span>1 h ago</span>
+                    <span class="dot-sep"></span>
+                    <span class="globe-icon">🌎</span>
+                    <span>Public</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- post text with personality -->
+        <div class="post-content">
+            ✨  ✨
+        </div>
+
+        <!-- IMAGE with link wrapper -->
+        <a href="mon.html">
+            <div class="post-image">
+                <div class="heritage-card">
+                    <!-- local image as specified -->
+                    <img src="img/90b4add600e043822d4f5d6992e217c6.jpg" 
+                         alt="Bagan temples at sunset">
+                    <div class="heritage-overlay">
+                        <h3></h3>
+                        <p>world</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- stats row – large numbers -->
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-count">198,5M</span>
+                <span class="stat-label">reactions</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-count">4.3M</span>
+                <span class="stat-label">comments</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-count">2.4K</span>
+                <span class="stat-label">shares</span>
+            </div>
+        </div>
+
+        <!-- action panel with BLACK background buttons -->
+        <div class="action-buttons">
+            <button class="action-btn" disabled="disabled" style="cursor:default;" aria-label="like">
+                <span class="emoji">👍</span> Like
+            </button>
+            <button class="action-btn" disabled="disabled" style="cursor:default;" aria-label="comment">
+                <span class="emoji">💬</span> Comment
+            </button>
+            <button class="action-btn" disabled="disabled" style="cursor:default;" aria-label="leave">
+                <span class="emoji">↗️</span> leave
+            </button>
+        </div>
+
+        
+    </div>
+</body>
+</html>
