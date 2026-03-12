@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer 3D | NASA Inspired</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space: #030514;
+            --cosmic-blue: #0B3D91;
+            --martian-red: #B83A1F;
+            --jupiter-orange: #D98C4A;
+            --saturn-gold: #E6B87E;
+            --neptune-blue: #4B70DD;
+            --star-glow: #FFF9E6;
+            --nebula-purple: #6B2D5C;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--deep-space);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Stars Background */
+        .stars, .twinkling, .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: -1;
+        }
+
+        .stars {
+            background: #000 url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMiIgaGVpZ2h0PSIyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjEiIGN5PSIxIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+') repeat;
+            background-size: 2px 2px;
+            animation: stars 200s linear infinite;
+        }
+
+        .twinkling {
+            background: transparent url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4xIi8+PC9zdmc+') repeat;
+            background-size: 4px 4px;
+            animation: twinkling 8s linear infinite;
+        }
+
+        @keyframes stars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-2000px); }
+        }
+
+        @keyframes twinkling {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Enhanced Header */
+        .cosmic-header {
+            background: linear-gradient(180deg, rgba(3,5,20,0.95) 0%, rgba(3,5,20,0.8) 100%);
+            backdrop-filter: blur(10px);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .planet-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a8c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-item {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cosmic-blue), var(--martian-red));
+            transition: width 0.3s;
+        }
+
+        .nav-item:hover {
+            color: white;
+        }
+
+        .nav-item:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section with Parallax */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.3;
+            animation: zoom 20s infinite alternate;
+        }
+
+        @keyframes zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(11, 61, 145, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(11,61,145,0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 3rem;
+        }
+
+        /* Enhanced Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cosmic-blue);
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #a8c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* 3D Planet Cards */
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .planet-3d-card {
+            perspective: 1500px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .planet-3d-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-back {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            transform: rotateY(180deg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .planet-sphere {
+            width: 150px;
+            height: 150px;
+            margin: 2rem auto;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet-sphere::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            to { left: 200%; }
+        }
+
+        /* Interactive Timeline */
+        .mission-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--cosmic-blue), var(--martian-red));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+            position: relative;
+            margin: 2rem 0;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 30px;
+            padding-right: 0;
+            margin-left: 50%;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            max-width: 400px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--cosmic-blue);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--martian-red);
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -10px;
+        }
+
+        /* Interactive Comet Tracker */
+        .comet-tracker {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comet-orbit {
+            position: relative;
+            height: 300px;
+            margin: 2rem 0;
+        }
+
+        .comet-path {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--martian-red), transparent);
+            animation: orbitPulse 2s infinite;
+        }
+
+        @keyframes orbitPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .comet-position {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px white;
+            animation: cometMove 10s linear infinite;
+        }
+
+        @keyframes cometMove {
+            from { left: -20px; }
+            to { left: calc(100% - 20px); }
+        }
+
+        /* Live Data Section */
+        .live-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(11,61,145,0.1);
+            border-radius: 20px;
+            margin: 2rem;
+        }
+
+        .data-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+
+        .data-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--martian-red);
+            margin: 1rem 0;
+        }
+
+        .data-unit {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .data-update {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* VR View Toggle */
+        .vr-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .vr-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(11,61,145,0.5);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .vr-button:hover {
+            transform: scale(1.2);
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--cosmic-blue);
+            box-shadow: 0 0 30px rgba(11,61,145,0.3);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-button:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Footer */
+        .cosmic-footer {
+            background: linear-gradient(0deg, rgba(3,5,20,0.95), rgba(3,5,20,0.8));
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #a8c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--cosmic-blue);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline-item {
+                width: 100%;
+                margin-left: 0 !important;
+                padding: 0 !important;
+            }
+            
+            .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-dot {
+                left: 20px !important;
+                right: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .planet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Header -->
+    <header class="cosmic-header">
+        <div class="logo-wrapper">
+            <div class="planet-icon">
+                <i class="fas fa-rocket" style="font-size: 1.5rem; color: white;"></i>
+            </div>
+            <span class="logo-text">COSMIC EXPLORER</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#home" class="nav-item">Home</a>
+            <a href="#planets" class="nav-item">Planets</a>
+            <a href="#missions" class="nav-item">Missions</a>
+            <a href="#comet" class="nav-item">Comet Tracker</a>
+            <a href="#resources" class="nav-item">Resources</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fas fa-sun" style="margin-right: 10px;"></i>
+                NEW: Interstellar Comet 3I/ATLAS
+            </span>
+            <h1 class="hero-title">
+                Explore The<br>
+                <span class="gradient-text">Solar System</span>
+            </h1>
+            <p class="hero-subtitle">Join us on an incredible journey through space, discovering planets, moons, and the latest NASA missions.</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search planets, missions, or celestial events..." id="searchInput">
+                <button class="search-button" onclick="searchContent()">Search</button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Planets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Dwarf Planets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">214</div>
+                    <div class="stat-label">Moons</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Interstellar Objects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Planets Grid -->
+    <section id="planets">
+        <h2 style="text-align: center; font-size: 3rem; margin: 4rem 0 2rem;">
+            <span class="gradient-text">Planets</span> of Our Solar System
+        </h2>
+        
+        <div class="planet-grid" id="planetGrid">
+            <!-- Planets will be loaded here via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Interactive Mission Timeline -->
+    <section id="missions" style="position: relative;">
+        <h2 style="text-align: center; font-size: 3rem; margin: 4rem 0 2rem;">
+            <span class="gradient-text">Mission</span> Timeline
+        </h2>
+        
+        <div class="mission-timeline" id="timeline">
+            <div class="timeline-line"></div>
+            <!-- Timeline items will be added via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Live Data Section -->
+    <section class="live-data">
+        <div class="data-card">
+            <i class="fas fa-temperature-high" style="font-size: 2rem; color: var(--martian-red);"></i>
+            <div class="data-value" id="solarTemp">15.7M</div>
+            <div class="data-unit">°C</div>
+            <div class="data-update">Sun Core Temperature</div>
+        </div>
+        
+        <div class="data-card">
+            <i class="fas fa-clock" style="font-size: 2rem; color: var(--cosmic-blue);"></i>
+            <div class="data-value" id="issPosition">408</div>
+            <div class="data-unit">km</div>
+            <div class="data-update">ISS Altitude</div>
+        </div>
+        
+        <div class="data-card">
+            <i class="fas fa-meteor" style="font-size: 2rem; color: var(--jupiter-orange);"></i>
+            <div class="data-value" id="cometSpeed">163</div>
+            <div class="data-unit">km/s</div>
+            <div class="data-update">Comet 3I/ATLAS Speed</div>
+        </div>
+        
+        <div class="data-card">
+            <i class="fas fa-satellite" style="font-size: 2rem; color: var(--neptune-blue);"></i>
+            <div class="data-value" id="activeMissions">12</div>
+            <div class="data-unit">Active</div>
+            <div class="data-update">NASA Missions</div>
+        </div>
+    </section>
+
+    <!-- Comet Tracker -->
+    <section id="comet">
+        <div class="comet-tracker">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">
+                <i class="fas fa-comet" style="color: var(--martian-red); margin-right: 1rem;"></i>
+                Interstellar Comet 3I/ATLAS Tracker
+            </h2>
+            
+            <div class="comet-orbit">
+                <div class="comet-path"></div>
+                <div class="comet-position" id="comet"></div>
+                
+                <!-- Planet positions in orbit -->
+                <div style="position: absolute; top: 40%; left: 10%;">
+                    <i class="fas fa-circle" style="color: #FFD700;"></i> Mars
+                </div>
+                <div style="position: absolute; top: 60%; left: 30%;">
+                    <i class="fas fa-circle" style="color: #D98C4A;"></i> Jupiter
+                </div>
+                <div style="position: absolute; top: 30%; left: 70%;">
+                    <i class="fas fa-circle" style="color: #E6B87E;"></i> Saturn
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem; padding: 0 2rem;">
+                <div>
+                    <strong>Current Position:</strong> <span id="cometLocation">Between Mars and Jupiter</span>
+                </div>
+                <div>
+                    <strong>Next Flyby:</strong> <span id="nextFlyby">Jupiter (2026)</span>
+                </div>
+                <div>
+                    <strong>Distance from Earth:</strong> <span id="cometDistance">170M miles</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VR View Toggle -->
+    <div class="vr-toggle">
+        <button class="vr-button" onclick="toggleVR()">
+            <i class="fas fa-vr-cardboard"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cosmic-footer">
+        <div class="footer-grid">
+            <div>
+                <h3 class="footer-title">NASA Science</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Solar System</a></li>
+                    <li><a href="#">Sun</a></li>
+                    <li><a href="#">Planets</a></li>
+                    <li><a href="#">Moons</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-title">Missions</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Current Missions</a></li>
+                    <li><a href="#">Future Missions</a></li>
+                    <li><a href="#">Past Missions</a></li>
+                    <li><a href="#">Mission Updates</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-title">Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">For Educators</a></li>
+                    <li><a href="#">For Students</a></li>
+                    <li><a href="#">Multimedia</a></li>
+                    <li><a href="#">NASA TV</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-title">Connect</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 Cosmic Explorer - NASA Inspired Interactive Experience. All data simulated for demonstration.</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Last Updated: <span id="lastUpdate"></span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Planet Data
+        const planets = [
+            { name: 'Mercury', type: 'Terrestrial', diameter: '4,879 km', distance: '57.9M km', temperature: '430°C', color: '#A9A9A9', icon: 'fa-solid fa-circle' },
+            { name: 'Venus', type: 'Terrestrial', diameter: '12,104 km', distance: '108.2M km', temperature: '471°C', color: '#FFA500', icon: 'fa-solid fa-circle' },
+            { name: 'Earth', type: 'Terrestrial', diameter: '12,742 km', distance: '149.6M km', temperature: '15°C', color: '#1E90FF', icon: 'fa-solid fa-earth-asia' },
+            { name: 'Mars', type: 'Terrestrial', diameter: '6,779 km', distance: '227.9M km', temperature: '-63°C', color: '#FF4500', icon: 'fa-solid fa-circle' },
+            { name: 'Jupiter', type: 'Gas Giant', diameter: '139,820 km', distance: '778.5M km', temperature: '-110°C', color: '#D98C4A', icon: 'fa-solid fa-circle' },
+            { name: 'Saturn', type: 'Gas Giant', diameter: '116,460 km', distance: '1.4B km', temperature: '-140°C', color: '#E6B87E', icon: 'fa-solid fa-ring' },
+            { name: 'Uranus', type: 'Ice Giant', diameter: '50,724 km', distance: '2.9B km', temperature: '-195°C', color: '#AFEEEE', icon: 'fa-solid fa-circle' },
+            { name: 'Neptune', type: 'Ice Giant', diameter: '49,244 km', distance: '4.5B km', temperature: '-200°C', color: '#4169E1', icon: 'fa-solid fa-circle' }
+        ];
+
+        // Mission Data
+        const missions = [
+            { name: 'Europa Clipper', date: '2024', description: 'Exploring Jupiter\'s icy moon Europa', status: 'En Route', icon: '🚀' },
+            { name: 'NEO Surveyor', date: '2027', description: 'Hunting asteroids near Earth', status: 'Planned', icon: '☄️' },
+            { name: 'VERITAS', date: '2031', description: 'Mapping Venus surface', status: 'In Development', icon: '🛸' },
+            { name: 'Dragonfly', date: '2027', description: 'Drone mission to Titan', status: 'In Development', icon: '🚁' },
+            { name: 'Artemis II', date: '2025', description: 'First crewed Moon mission since 1972', status: 'Preparing', icon: '🌕' },
+            { name: 'Mars Sample Return', date: '2033', description: 'Bringing Mars rocks to Earth', status: 'Planning', icon: '📦' }
+        ];
+
+        // Load Planets
+        function loadPlanets() {
+            const grid = document.getElementById('planetGrid');
+            grid.innerHTML = '';
+            
+            planets.forEach(planet => {
+                const card = document.createElement('div');
+                card.className = 'planet-3d-card';
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="planet-sphere" style="background: radial-gradient(circle at 30% 30%, ${planet.color}, #000);"></div>
+                            <h3 style="font-size: 2rem; margin: 1rem 0;">${planet.name}</h3>
+                            <p style="color: rgba(255,255,255,0.7);">${planet.type}</p>
+                        </div>
+                        <div class="card-back">
+                            <i class="fas ${planet.icon}" style="font-size: 3rem; color: ${planet.color}; margin-bottom: 1rem;"></i>
+                            <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">${planet.name}</h3>
+                            <p style="margin: 0.5rem 0;"><strong>Diameter:</strong> ${planet.diameter}</p>
+                            <p style="margin: 0.5rem 0;"><strong>Distance:</strong> ${planet.distance}</p>
+                            <p style="margin: 0.5rem 0;"><strong>Temperature:</strong> ${planet.temperature}</p>
+                            <button onclick="explorePlanet('${planet.name}')" style="margin-top: 1rem; padding: 0.5rem 1.5rem; background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple)); border: none; color: white; border-radius: 50px; cursor: pointer;">Explore</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Load Timeline
+        function loadTimeline() {
+            const timeline = document.getElementById('timeline');
+            
+            missions.forEach((mission, index) => {
+                const item = document.createElement('div');
+                item.className = `timeline-item ${index % 2 === 0 ? '' : 'even'}`;
+                item.innerHTML = `
+                    <div class="timeline-content">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span style="font-size: 2rem;">${mission.icon}</span>
+                            <h3 style="font-size: 1.5rem;">${mission.name}</h3>
+                        </div>
+                        <p style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">${mission.description}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--martian-red);">${mission.date}</span>
+                            <span style="background: rgba(255,255,255,0.1); padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">${mission.status}</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                `;
+                timeline.appendChild(item);
+            });
+        }
+
+        // Comet Animation
+        function animateComet() {
+            const comet = document.getElementById('comet');
+            let position = 0;
+            
+            setInterval(() => {
+                position += 1;
+                if (position > 100) position = 0;
+                comet.style.left = position + '%';
+                
+                // Update comet info based on position
+                const locations = ['Near Mars', 'Asteroid Belt', 'Near Jupiter', 'Beyond Jupiter'];
+                const locationIndex = Math.floor(position / 25);
+                document.getElementById('cometLocation').textContent = locations[locationIndex] || 'Deep Space';
+                
+                // Update distance
+                const distances = ['150M miles', '250M miles', '350M miles', '450M miles'];
+                document.getElementById('cometDistance').textContent = distances[locationIndex] || '500M miles';
+            }, 100);
+        }
+
+        // Search Function
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm === '') {
+                alert('Please enter a search term');
+                return;
+            }
+            
+            // Search in planets
+            const foundPlanet = planets.find(p => p.name.toLowerCase().includes(searchTerm));
+            if (foundPlanet) {
+                alert(`Found planet: ${foundPlanet.name}\nType: ${foundPlanet.type}\nDistance: ${foundPlanet.distance}`);
+                return;
+            }
+            
+            // Search in missions
+            const foundMission = missions.find(m => m.name.toLowerCase().includes(searchTerm));
+            if (foundMission) {
+                alert(`Found mission: ${foundMission.name}\nDescription: ${foundMission.description}\nLaunch: ${foundMission.date}`);
+                return;
+            }
+            
+            alert('No results found. Try searching for a planet or mission.');
+        }
+
+        // Explore Planet
+        function explorePlanet(planetName) {
+            const planet = planets.find(p => p.name === planetName);
+            alert(`🌍 Exploring ${planetName}\n\nDiameter: ${planet.diameter}\nDistance from Sun: ${planet.distance}\nTemperature: ${planet.temperature}\n\nThis feature would show detailed 3D model and information about ${planetName}.`);
+        }
+
+        // Toggle VR Mode
+        function toggleVR() {
+            document.body.style.transition = 'all 1s';
+            document.body.style.transform = 'rotateX(10deg) rotateY(10deg)';
+            setTimeout(() => {
+                document.body.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            }, 1000);
+            alert('VR Mode Activated! (This is a simulation - would launch VR experience in a real implementation)');
+        }
+
+        // Update Live Data
+        function updateLiveData() {
+            setInterval(() => {
+                // Simulate live data updates
+                document.getElementById('solarTemp').textContent = (15.7 + Math.random() * 0.1).toFixed(1) + 'M';
+                document.getElementById('issPosition').textContent = 408 + Math.floor(Math.random() * 3);
+                document.getElementById('cometSpeed').textContent = 163 + Math.floor(Math.random() * 5);
+                document.getElementById('activeMissions').textContent = 12 + Math.floor(Math.random() * 2);
+            }, 5000);
+        }
+
+        // Set last update time
+        function setLastUpdate() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleString();
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadPlanets();
+            loadTimeline();
+            animateComet();
+            updateLiveData();
+            setLastUpdate();
+            
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Recalculate any responsive elements
+        });
+    </script>
+</body>
+</html>
